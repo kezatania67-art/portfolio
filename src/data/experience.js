@@ -1,18 +1,4 @@
-const experience = [
-  {
-    id: 1,
-    title: 'Frontend Developer',
-    company: 'Creative Studio',
-    period: '2024 - Present',
-    details: 'Building accessible and high-performance web applications using Vue.js and modern front-end tooling.'
-  },
-  {
-    id: 2,
-    title: 'UI Developer',
-    company: 'Design Agency',
-    period: '2022 - 2024',
-    details: 'Delivered polished landing pages, interactive prototypes, and responsive user interfaces.'
-  }
+export default [
+  { date: '2024 — Present', role: 'Lead Frontend Developer', company: 'Nexus Labs', description: 'Engineered performance-critical interactive software architectures.' },
+  { date: '2022 — 2024', role: 'UI Engineer', company: 'Aether Studio', description: 'Created cinematic micro-interactions for consumer web applications.' }
 ]
-
-export default experience

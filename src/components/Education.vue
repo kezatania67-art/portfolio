@@ -1,19 +1,32 @@
+<script setup>
+const education = [
+  { degree: 'BSc in Computer Science', school: 'Global Tech University', date: '2021 — 2025' },
+  { degree: 'Advanced Frontend Certification', school: 'Supervised Engineering Lab', date: '2020' }
+]
+</script>
+
 <template>
-  <section class="container" id="education">
-    <div class="card fade-in-up">
-      <h2 class="section-title">Education</h2>
-      <div class="grid grid-2" style="margin-top:1rem; gap:24px;">
-        <div class="card">
-          <h3>Bachelor of Science in Computer Science</h3>
-          <p class="text-muted">University Name • 2019 - 2023</p>
-          <p class="text-muted">Focused on web development, data structures, and user experience design.</p>
-        </div>
-        <div class="card">
-          <h3>Frontend Development Bootcamp</h3>
-          <p class="text-muted">Online Program • 2023</p>
-          <p class="text-muted">Completed an intensive course on modern frontend development with Vue, JavaScript, and responsive design.</p>
-        </div>
+  <div class="edu-container reveal-on-scroll">
+    <span class="tagline">// 04. KNOWLEDGE BASE</span>
+    <h2>Education Background</h2>
+    
+    <div class="edu-grid">
+      <div v-for="(edu, i) in education" :key="i" class="edu-card">
+        <span class="date">{{ edu.date }}</span>
+        <h3>{{ edu.degree }}</h3>
+        <p>{{ edu.school }}</p>
       </div>
     </div>
-  </section>
+  </div>
 </template>
+
+<style scoped>
+.edu-container { max-width: 1200px; margin: 0 auto; width: 100%; }
+.tagline { color: #6366f1; font-weight: 600; font-size: 0.9rem; }
+h2 { font-size: 3rem; color: #fff; margin: 1rem 0 3rem 0; font-weight: 800; }
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+.edu-card { background: #0b0b0c; border: 1px solid #18181b; padding: 2.5rem; border-radius: 16px; }
+.date { color: #6366f1; font-weight: 600; font-size: 0.85rem; }
+h3 { font-size: 1.35rem; color: #fff; margin: 0.5rem 0; }
+p { color: #a1a1aa; }
+</style>

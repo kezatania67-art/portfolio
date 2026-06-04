@@ -1,56 +1,47 @@
 <template>
   <section class="contact-section" id="contact">
 
-    <!-- HEADER -->
     <div class="header">
-      <h2>Contact Me</h2>
-      <p>
-        Interested in working together? Let’s build something amazing.
-      </p>
+      <h2>{{ $t('contact.title') }}</h2>
+      <p>{{ $t('contact.subtitle') }}</p>
     </div>
 
     <div class="contact-wrapper">
 
-      <!-- FORM CARD -->
       <div class="card form-card">
-
         <form @submit.prevent="sendMessage">
 
           <input
             v-model="form.name"
             type="text"
-            placeholder="Your Name"
+            :placeholder="$t('contact.placeholders.name')"
             required
           />
 
           <input
             v-model="form.email"
             type="email"
-            placeholder="Your Email"
+            :placeholder="$t('contact.placeholders.email')"
             required
           />
 
           <textarea
             v-model="form.message"
             rows="5"
-            placeholder="Your Message"
+            :placeholder="$t('contact.placeholders.message')"
             required
           ></textarea>
 
           <button type="submit">
-            Send Message 🚀
+            {{ $t('contact.sendBtn') }}
           </button>
 
         </form>
-
       </div>
 
-      <!-- SOCIAL CARD -->
       <div class="card social-card">
+        <h3>{{ $t('contact.connectHeading') }}</h3>
 
-        <h3>Connect with me</h3>
-
-        <!-- Instagram -->
         <a
           href="https://www.instagram.com/keza_taniiia"
           target="_blank"
@@ -59,7 +50,6 @@
           📸 Instagram
         </a>
 
-        <!-- GitHub -->
         <a
           href="https://github.com/kezatania67-art"
           target="_blank"
@@ -68,13 +58,12 @@
           💻 GitHub
         </a>
 
-        <!-- Email Copy -->
         <div class="social email" @click="copyEmail">
           📧 {{ email }}
         </div>
 
         <p v-if="copied" class="copied">
-          Email copied ✔
+          {{ $t('contact.copiedAlert') }}
         </p>
 
       </div>
@@ -86,6 +75,9 @@
 
 <script setup>
 import { reactive, ref } from "vue";
+import { useI18n } from "vue-i18n";
+
+const { t } = useI18n();
 
 const email = "kezatania67@gmail.com";
 const copied = ref(false);
@@ -97,7 +89,8 @@ const form = reactive({
 });
 
 const sendMessage = () => {
-  alert("Message sent successfully 🚀");
+  // Uses local hook context mapping to pass translated text to functional alerts
+  alert(t('contact.successAlert'));
 
   form.name = "";
   form.email = "";
@@ -149,10 +142,10 @@ const copyEmail = () => {
 .card {
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 30px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
 }
 
 /* FORM */
@@ -165,9 +158,9 @@ form {
 input, textarea {
   padding: 14px;
   border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   background: transparent;
-  color: var(--text);
+  color: var(--text-primary, inherit);
   outline: none;
   transition: 0.3s;
 }
@@ -175,7 +168,7 @@ input, textarea {
 input:focus,
 textarea:focus {
   border-color: #ff4fa3;
-  box-shadow: 0 0 10px rgba(255,79,163,0.3);
+  box-shadow: 0 0 10px rgba(255, 79, 163, 0.3);
 }
 
 /* BUTTON */
@@ -201,15 +194,15 @@ button:hover {
   margin-bottom: 12px;
   border-radius: 12px;
   text-decoration: none;
-  color: var(--text);
-  background: rgba(255,255,255,0.04);
+  color: var(--text-primary, inherit);
+  background: rgba(255, 255, 255, 0.04);
   transition: 0.3s;
   cursor: pointer;
 }
 
 .social:hover {
   transform: translateX(6px);
-  background: rgba(255,79,163,0.15);
+  background: rgba(255, 79, 163, 0.15);
 }
 
 /* COPIED TEXT */

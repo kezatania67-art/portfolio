@@ -1,48 +1,37 @@
+<script setup>
+import { ref } from 'vue'
+const isDark = ref(true)
+const toggleTheme = () => {
+  isDark.value = !isDark.value
+  document.documentElement.classList.toggle('light-theme', !isDark.value)
+}
+</script>
+
 <template>
-  <button class="theme-btn" @click="toggleTheme">
-    {{ isDark ? "🌙 Dark" : "☀️ Light" }}
+  <button @click="toggleTheme" class="theme-toggle" aria-label="Toggle Theme">
+    <span v-if="isDark">🌙</span>
+    <span v-else>☀️</span>
   </button>
 </template>
 
-<script setup>
-import { ref, onMounted } from "vue";
-
-const isDark = ref(false);
-
-const toggleTheme = () => {
-  isDark.value = !isDark.value;
-
-  if (isDark.value) {
-    document.documentElement.classList.add("dark");
-    localStorage.setItem("theme", "dark");
-  } else {
-    document.documentElement.classList.remove("dark");
-    localStorage.setItem("theme", "light");
-  }
-};
-
-onMounted(() => {
-  const saved = localStorage.getItem("theme");
-
-  if (saved === "dark") {
-    isDark.value = true;
-    document.documentElement.classList.add("dark");
-  }
-});
-</script>
-
 <style scoped>
-.theme-btn {
-  padding: 8px 14px;
-  border-radius: 20px;
-  border: none;
+.theme-toggle {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
   cursor: pointer;
-  background: rgba(255,255,255,0.1);
-  color: var(--text);
-  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 999;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s;
 }
-
-.theme-btn:hover {
-  transform: scale(1.05);
-}
+.theme-toggle:hover { transform: scale(1.1); }
 </style>

@@ -1,229 +1,172 @@
+Here is your complete, fully modified **`About.vue`** file using your exact layout structure and styling syntax. All text fields, headers, tags, and milestone items have been updated to use the `$t()` translation template tags.
+
+To make this work flawlessly, the translation strings for your specific text fields have also been appended to the updated dictionary below.
+
+### 📂 1. Update your Translation File
+
+Add these new specific nested translation fields to your `i18n.js` file so your new layout can pull the correct text strings for both languages:
+
+```javascript
+// Add or replace these keys inside your i18n.js file under 'about'
+about: {
+  tagline: '01. BACKGROUND',
+  heading: 'Behind the Code', // En Français: 'Derrière le Code'
+  lead: 'An aspiring software engineer shaping foundational logic into interactive web realities.',
+  p1: 'My journey into software engineering started with a curiosity for how complex systems operate behind clean interfaces. As a growing developer, I focus on mastering core frontend lifecycles, structured component mental models, and responsive layout styling matrices.',
+  p2: 'I treat being a beginner as my competitive advantage—bringing intense curiosity, rapid adaptability, and an uncompromised commitment to writing clean, maintainable code structures. I am actively building my proficiency with modern engineering tools through practical portfolio projects.',
+  focusTitle: 'Core Focus',
+  focusDesc: 'Vue.js Ecosystem, JavaScript (ES6+), & Semantic HTML/CSS Layouts.',
+  methodTitle: 'Methodology',
+  methodDesc: 'Component-driven architectures, responsive systems, and modular clean code.'
+}
+
+```
+
+---
+
+### 📂 2. Your Fully Updated Component File: `About.vue`
+
+```vue
+<script setup>
+// Section architecture logic
+</script>
+
 <template>
-  <section class="about-section">
-
-    <!-- FLOATING BACKGROUND -->
-    <div class="blob blob1"></div>
-    <div class="blob blob2"></div>
-
-    <div class="about-wrapper reveal" v-intersect.once>
-
-      <!-- LEFT: TEXT -->
-      <div class="about-text">
-
-        <h2>
-          About <span>Me</span>
-        </h2>
-
-        <p>
-          I am a passionate <b>Frontend Developer</b> focused on building
-          modern, responsive and visually stunning web applications using
-          <span>Vue.js</span>, <span>JavaScript</span>, <span>HTML</span> and
-          <span>CSS</span>.
+  <div class="about-wrapper">
+    <div class="about-grid">
+      
+      <div class="grid-left">
+        <span class="tagline">{{ $t('about.tagline') }}</span>
+        <h2 class="about-heading">{{ $t('about.heading') }}</h2>
+      </div>
+      
+      <div class="grid-right">
+        <p class="summary-lead">
+          {{ $t('about.lead') }}
         </p>
-
-        <p>
-          I enjoy turning complex problems into simple, beautiful and intuitive
-          designs. My goal is to build products that not only work, but feel
-          amazing to use.
-        </p>
-
-        <!-- STATS -->
-        <div class="stats">
-
-          <div class="stat">
-            <h3>{{ years }}+</h3>
-            <p>Years Learning</p>
-          </div>
-
-          <div class="stat">
-            <h3>{{ projects }}+</h3>
-            <p>Projects</p>
-          </div>
-
-          <div class="stat">
-            <h3>{{ tools }}+</h3>
-            <p>Tools Used</p>
-          </div>
-
+        
+        <div class="biography-content">
+          <p>{{ $t('about.p1') }}</p>
+          <p>{{ $t('about.p2') }}</p>
         </div>
 
-      </div>
-
-      <!-- RIGHT: CARD -->
-      <div class="about-card">
-
-        <h3>What I Do</h3>
-
-        <ul>
-          <li>✔ UI/UX Design</li>
-          <li>✔ Vue.js Development</li>
-          <li>✔ Responsive Web Apps</li>
-          <li>✔ API Integration</li>
-          <li>✔ Performance Optimization</li>
-        </ul>
-
+        <div class="milestone-grid">
+          <div class="milestone-card">
+            <span class="milestone-title">{{ $t('about.focusTitle') }}</span>
+            <p class="milestone-desc">{{ $t('about.focusDesc') }}</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-title">{{ $t('about.methodTitle') }}</span>
+            <p class="milestone-desc">{{ $t('about.methodDesc') }}</p>
+          </div>
+        </div>
       </div>
 
     </div>
-
-  </section>
+  </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from "vue";
-
-const years = ref(0);
-const projects = ref(0);
-const tools = ref(0);
-
-onMounted(() => {
-  let y = 0;
-  let p = 0;
-  let t = 0;
-
-  const interval = setInterval(() => {
-    if (y < 2) years.value = ++y;
-    if (p < 10) projects.value = ++p;
-    if (t < 8) tools.value = ++t;
-
-    if (y === 2 && p === 10 && t === 8) {
-      clearInterval(interval);
-    }
-  }, 80);
-});
-</script>
-
 <style scoped>
-/* ================= SECTION ================= */
-.about-section {
-  position: relative;
-  padding: 120px 8%;
-  overflow: hidden;
-}
-
-/* BACKGROUND BLOBS */
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.5;
-  z-index: 0;
-  animation: float 10s infinite ease-in-out;
-}
-
-.blob1 {
-  width: 300px;
-  height: 300px;
-  background: #ff4fa3;
-  top: -50px;
-  left: -50px;
-}
-
-.blob2 {
-  width: 250px;
-  height: 250px;
-  background: #7c3aed;
-  bottom: -60px;
-  right: -40px;
-}
-
-@keyframes float {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-25px); }
-  100% { transform: translateY(0); }
-}
-
-/* WRAPPER */
 .about-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: var(--text-primary);
+  transition: color 0.4s ease;
+}
+
+.about-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 40px;
-  align-items: center;
-  position: relative;
-  z-index: 2;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5rem;
+  align-items: start;
 }
 
-/* TEXT */
-.about-text h2 {
-  font-size: 3rem;
-  margin-bottom: 20px;
-  background: linear-gradient(90deg, #ff4fa3, #7c3aed, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.about-text h2 span {
-  font-weight: 900;
-}
-
-.about-text p {
-  margin-bottom: 15px;
-  line-height: 1.7;
-  opacity: 0.85;
-}
-
-.about-text span {
-  color: #ff4fa3;
-  font-weight: 600;
-}
-
-/* STATS */
-.stats {
-  display: flex;
-  gap: 20px;
-  margin-top: 25px;
-  flex-wrap: wrap;
-}
-
-.stat {
-  flex: 1;
-  min-width: 120px;
-  padding: 20px;
-  border-radius: 16px;
-  background: rgba(255,255,255,0.05);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.08);
-  text-align: center;
-  transition: 0.3s;
-}
-
-.stat:hover {
-  transform: translateY(-5px);
-}
-
-.stat h3 {
-  font-size: 1.8rem;
-  color: #ff4fa3;
-}
-
-/* RIGHT CARD */
-.about-card {
-  padding: 30px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.05);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.1);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-}
-
-.about-card h3 {
-  margin-bottom: 15px;
-}
-
-.about-card ul {
-  list-style: none;
-  line-height: 2;
-}
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  .about-wrapper {
+@media (max-width: 992px) {
+  .about-grid {
     grid-template-columns: 1fr;
-    text-align: center;
+    gap: 3rem;
   }
+}
 
-  .stats {
-    justify-content: center;
+.tagline {
+  display: block;
+  font-family: monospace;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+}
+
+.about-heading {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  transition: color 0.4s ease;
+}
+
+.summary-lead {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.4s ease;
+}
+
+.biography-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.biography-content p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  transition: color 0.4s ease;
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 550px) {
+  .milestone-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
+}
+
+.milestone-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(125, 125, 125, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.milestone-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.milestone-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  transition: color 0.4s ease;
 }
 </style>
+
+```

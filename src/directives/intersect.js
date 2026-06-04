@@ -1,22 +1,28 @@
-// Simple intersection observer directive to add the `is-visible` class
 export default {
-  mounted(el, binding) {
-    const options = { threshold: 0.12 }
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
+  mounted(el) {
+    // Add the structural base animation class automatically
+    el.classList.add('reveal-on-scroll')
+    
+    const observer = new IntersectionObserver(
+      ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add('is-visible')
-          if (binding && binding.modifiers && binding.modifiers.once) {
-            obs.unobserve(entry.target)
-          }
+          el.classList.add('in-view')
+          // Optional: stop observing once it has animated in
+          // observer.unobserve(el)
         }
-      })
-    }, options)
-
+      },
+      {
+        root: null, // browser viewport
+        threshold: 0.15, // trigger when 15% of the element is visible
+        rootMargin: '0px 0px -50px 0px'
+      }
+    )
     observer.observe(el)
-    el._io = observer
+    el._observer = observer
   },
   unmounted(el) {
-    if (el._io) el._io.disconnect()
+    if (el._observer) {
+      el._observer.unobserve(el)
+    }
   }
 }

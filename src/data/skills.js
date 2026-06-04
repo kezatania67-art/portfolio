@@ -1,9 +1,6 @@
-const skills = [
-  { id: 1, name: 'Vue.js', level: 'Advanced' },
-  { id: 2, name: 'JavaScript', level: 'Advanced' },
-  { id: 3, name: 'HTML & CSS', level: 'Advanced' },
-  { id: 4, name: 'Responsive Design', level: 'Advanced' },
-  { id: 5, name: 'UI/UX Design', level: 'Intermediate' }
+export default [
+  { name: 'Vue.js / Nuxt', level: 92 },
+  { name: 'JavaScript (ES6+)', level: 95 },
+  { name: 'CSS Physics & Motion', level: 88 },
+  { name: 'UI / UX Architecture', level: 85 }
 ]
-
-export default skills

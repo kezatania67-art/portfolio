@@ -1,261 +1,269 @@
+<script setup>
+import portfolioPhoto from '../assets/images/image1.png'
+</script>
+
 <template>
-  <section class="hero" ref="heroRef">
+  <section id="home" class="hero-section">
+    <div class="hero-ambient-glow"></div>
 
-    <!-- Floating background blobs -->
-    <div class="blob blob1"></div>
-    <div class="blob blob2"></div>
-    <div class="blob blob3"></div>
+    <div class="hero-wrapper">
+      <div class="hero-grid-layout">
+        
+        <div class="hero-content-stack">
+          <div class="role-badge-container">
+            <span class="role-badge-text">{{ $t('hero.role') }}</span>
+          </div>
 
-    <!-- LEFT CONTENT -->
-    <div class="hero-content">
+          <h1 class="hero-main-title">
+            KEZA TETA TANIA <span class="gradient-text">Portfolio</span>
+          </h1>
 
-      <p class="intro">Hello, I'm</p>
+          <p class="hero-subtitle">
+            {{ $t('hero.sub') }}
+          </p>
 
-      <h1 class="name">
-        KEZA TETA TANIA
-      </h1>
+          <div class="hero-action-row">
+            <a href="#about" class="hero-cta-btn">
+              <span class="btn-text">{{ $t('hero.action') }}</span>
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                stroke-width="2.5" 
+                stroke-linecap="round" 
+                stroke-linejoin="round" 
+                class="btn-arrow"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
 
-      <!-- Typing effect -->
-      <h3 class="typing">
-        {{ typedText }}<span class="cursor">|</span>
-      </h3>
-
-      <p class="description">
-        I build modern, responsive and high-performance web applications
-        with Vue.js and clean UI design systems.
-      </p>
-
-      <!-- Buttons -->
-      <div class="buttons">
-
-        <router-link to="/projects" class="btn primary">
-          View Projects
-        </router-link>
-
-        <a href="/resume.pdf" class="btn secondary">
-          Download CV
-        </a>
+        <div class="hero-image-pane">
+          <div class="avatar-frame-mask">
+            <div class="status-indicator">
+              <span class="status-dot"></span>
+              <span class="status-ping"></span>
+            </div>
+            <div class="avatar-ambient-backlight"></div>
+            <img 
+              :src="portfolioPhoto" 
+              alt="Keza Teta Tania" 
+              class="hero-avatar-canvas"
+            />
+          </div>
+        </div>
 
       </div>
     </div>
-
-    <!-- RIGHT IMAGE -->
-    <div class="hero-image">
-      <div class="image-wrapper">
-        <img
-          src="/src/assets/images/image1.png"
-          alt="Profile"
-        />
-      </div>
-    </div>
-
+    
+    <div class="hero-bottom-divider"></div>
   </section>
 </template>
 
-<script setup>
-import { ref, onMounted } from "vue";
-
-const typedText = ref("");
-const text = "Frontend Developer | Vue.js Specialist | UI Designer";
-
-let index = 0;
-
-onMounted(() => {
-  const interval = setInterval(() => {
-    typedText.value += text[index];
-    index++;
-
-    if (index === text.length) {
-      clearInterval(interval);
-    }
-  }, 60);
-});
-</script>
-
 <style scoped>
-/* ================= HERO BASE ================= */
-.hero {
+.hero-section {
+  position: relative;
+  width: 100%;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 8%;
-  position: relative;
+  justify-content: center;
   overflow: hidden;
+  background-color: transparent;
+  padding-top: 80px;
 }
-
-/* ================= BACKGROUND BLOBS ================= */
-.blob {
+.hero-ambient-glow {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.6;
-  animation: float 10s infinite ease-in-out;
-  z-index: 0;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(400px, 60vw, 900px);
+  height: clamp(400px, 60vw, 900px);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.04) 50%, transparent 100%);
+  filter: blur(80px);
+  z-index: 1;
+  pointer-events: none;
 }
-
-.blob1 {
-  width: 300px;
-  height: 300px;
-  background: #ff4fa3;
-  top: -50px;
-  left: -50px;
+.hero-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  z-index: 5;
 }
-
-.blob2 {
-  width: 250px;
-  height: 250px;
-  background: #7c3aed;
-  bottom: -80px;
-  right: 20%;
+.hero-grid-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
 }
-
-.blob3 {
-  width: 200px;
-  height: 200px;
-  background: #38bdf8;
-  top: 40%;
-  right: -60px;
+@media (max-width: 992px) {
+  .hero-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    text-align: center;
+  }
 }
-
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-30px); }
-  100% { transform: translateY(0px); }
+.hero-content-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
-
-/* ================= LEFT CONTENT ================= */
-.hero-content {
-  max-width: 600px;
-  z-index: 2;
+@media (max-width: 992px) {
+  .hero-content-stack {
+    align-items: center;
+  }
 }
-
-.intro {
-  font-size: 1.2rem;
-  opacity: 0.7;
+.role-badge-container {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(125, 125, 125, 0.05);
+  border: 1px solid rgba(125, 125, 125, 0.08);
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(8px);
 }
-
-.name {
-  font-size: 3.8rem;
+.role-badge-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+.hero-main-title {
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
   font-weight: 800;
-
-  background: linear-gradient(90deg, #ff4fa3, #7c3aed, #38bdf8);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+}
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-
-  animation: gradientMove 4s infinite linear;
+  background-clip: text;
 }
-
-@keyframes gradientMove {
-  0% { filter: hue-rotate(0deg); }
-  100% { filter: hue-rotate(360deg); }
+.hero-subtitle {
+  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 680px;
+  opacity: 0.9;
+  margin-bottom: 3.5rem;
 }
-
-/* typing */
-.typing {
-  font-size: 1.2rem;
-  margin: 10px 0;
-  color: var(--text);
-}
-
-.cursor {
-  animation: blink 0.7s infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-.description {
-  margin: 18px 0;
-  line-height: 1.6;
-  opacity: 0.85;
-}
-
-/* ================= BUTTONS ================= */
-.buttons {
+.hero-action-row {
   display: flex;
-  gap: 15px;
-  margin-top: 20px;
+  align-items: center;
 }
-
-.btn {
-  padding: 12px 22px;
-  border-radius: 30px;
-  font-weight: 600;
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2.4rem;
+  background: var(--text-primary);
+  color: var(--bg-color);
   text-decoration: none;
-  transition: 0.3s ease;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 100px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background 0.3s ease;
 }
-
-/* primary */
-.primary {
-  background: linear-gradient(90deg, #ff4fa3, #7c3aed);
-  color: white;
-  box-shadow: 0 10px 25px rgba(255, 79, 163, 0.4);
+.btn-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-.primary:hover {
+.hero-cta-btn:hover {
   transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+  background: var(--accent);
+  color: #ffffff;
 }
-
-/* secondary */
-.secondary {
-  border: 2px solid var(--primary);
-  color: var(--primary);
+.hero-cta-btn:hover .btn-arrow {
+  transform: translateX(4px);
 }
-
-.secondary:hover {
-  background: var(--primary);
-  color: white;
+.hero-image-pane {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-
-/* ================= IMAGE ================= */
-.hero-image {
-  z-index: 2;
-}
-
-.image-wrapper {
-  width: 350px;
-  height: 350px;
+.avatar-frame-mask {
+  position: relative;
+  width: min(320px, 65vw);
+  height: min(320px, 65vw);
   border-radius: 50%;
-  padding: 10px;
-
-  background: linear-gradient(135deg, #ff4fa3, #7c3aed);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-
-  transition: transform 0.5s ease;
+  border: 3px solid rgba(125, 125, 125, 0.12);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+  background: rgba(15, 15, 20, 0.3);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
-
-.image-wrapper:hover {
-  transform: scale(1.05) rotate(2deg);
+.avatar-frame-mask:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 30px 70px rgba(99, 102, 241, 0.15);
 }
-
-.image-wrapper img {
+.status-indicator {
+  position: absolute;
+  top: 14%;
+  right: 14%;
+  width: 16px;
+  height: 16px;
+  z-index: 10;
+}
+.status-dot {
+  display: block;
   width: 100%;
   height: 100%;
+  background-color: #10b981;
   border-radius: 50%;
-  object-fit: cover;
+  border: 2px solid var(--bg-color, #0b0b0f);
 }
-
-/* ================= RESPONSIVE ================= */
-@media (max-width: 900px) {
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    gap: 40px;
-  }
-
-  .name {
-    font-size: 2.8rem;
-  }
-
-  .image-wrapper {
-    width: 260px;
-    height: 260px;
-  }
-
-  .buttons {
-    justify-content: center;
-  }
+.status-ping {
+  position: absolute;
+  inset: 0;
+  background-color: #10b981;
+  border-radius: 50%;
+  animation: dynamicPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  z-index: -1;
+  opacity: 0.75;
+}
+@keyframes dynamicPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  70%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.avatar-ambient-backlight {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15));
+  border-radius: 50%;
+  z-index: 1;
+}
+.hero-avatar-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.avatar-frame-mask:hover .hero-avatar-canvas {
+  transform: scale(1.06);
+}
+.hero-bottom-divider {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 4rem);
+  max-width: 1336px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(125, 125, 125, 0.08) 50%, transparent 100%);
 }
 </style>

@@ -1,220 +1,286 @@
+Here is your updated **`Navbar.vue`** component. The links have been moved to the right by restructuring the desktop layout, and **Skills** has been added to both the desktop menu and the mobile slide-out drawer navigation blocks with raw text strings.
+
+### 📂 `src/components/Navbar.vue`
+
+```vue
+<script setup>
+import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { locale } = useI18n()
+const isScrolled = ref(false)
+const isMobileMenuOpen = ref(false)
+
+// Track active locale state
+const currentLocale = computed(() => locale.value)
+
+// Smooth toggle between English and French
+const setLanguage = (lang) => {
+  locale.value = lang
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('scroll', () => {
+    isScrolled.value = window.scrollY > 20
+  })
+}
+</script>
+
 <template>
-  <nav :class="['navbar', { scrolled }]">
+  <nav :class="['navbar-shield', { 'is-glassy': isScrolled }]">
+    <div class="navbar-container">
+      
+      <div class="nav-logo">
+        <a href="#home" class="logo-link">
+          <span class="logo-accent">&lt;</span>
+          Tania
+          <span class="logo-accent"> /&gt;</span>
+        </a>
+      </div>
 
-    <!-- Logo -->
-    <div class="logo">
-      KEZA <span>TANIA</span>
+      <div class="nav-right-grouping">
+        
+        <div class="nav-links-desktop">
+          <a href="#home" class="nav-item">Home</a>
+          <a href="#about" class="nav-item">About</a>
+          <a href="#skills" class="nav-item">Skills</a>
+          <a href="#projects" class="nav-item">Projects</a>
+          <a href="#contact" class="nav-item">Contact</a>
+        </div>
+
+        <div class="nav-utilities">
+          <div class="language-control-rack">
+            <button 
+              @click="setLanguage('en')" 
+              :class="['lang-pill', { 'active-mode': currentLocale === 'en' }]"
+            >
+              EN
+            </button>
+            <button 
+              @click="setLanguage('fr')" 
+              :class="['lang-pill', { 'active-mode': currentLocale === 'fr' }]"
+            >
+              FR
+            </button>
+          </div>
+          
+          <button 
+            @click="isMobileMenuOpen = !isMobileMenuOpen" 
+            :class="['mobile-hamburger', { 'is-active': isMobileMenuOpen }]"
+            aria-label="Toggle Menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+      </div>
+
     </div>
 
-    <!-- Hamburger -->
-    <div class="hamburger" @click="toggleMenu">
-      <span :class="{ active: menuOpen }"></span>
-      <span :class="{ active: menuOpen }"></span>
-      <span :class="{ active: menuOpen }"></span>
-    </div>
-
-    <!-- Links -->
-    <ul :class="['nav-links', { open: menuOpen }]">
-
-      <li>
-        <router-link to="/" @click="closeMenu">Home</router-link>
-      </li>
-
-      <li>
-        <router-link to="/projects" @click="closeMenu">Projects</router-link>
-      </li>
-
-      <li>
-        <router-link to="/resume" @click="closeMenu">Resume</router-link>
-      </li>
-
-      <li>
-        <router-link to="/contact" @click="closeMenu">Contact</router-link>
-      </li>
-
-      <!-- Theme Toggle -->
-      <li class="theme">
-        <ThemeToggle />
-      </li>
-
-    </ul>
+    <Transition name="drawer-slide">
+      <div v-if="isMobileMenuOpen" class="mobile-drawer-overlay">
+        <div class="mobile-drawer-links">
+          <a href="#home" @click="isMobileMenuOpen = false" class="mobile-nav-item">Home</a>
+          <a href="#about" @click="isMobileMenuOpen = false" class="mobile-nav-item">About</a>
+          <a href="#skills" @click="isMobileMenuOpen = false" class="mobile-nav-item">Skills</a>
+          <a href="#projects" @click="isMobileMenuOpen = false" class="mobile-nav-item">Projects</a>
+          <a href="#contact" @click="isMobileMenuOpen = false" class="mobile-nav-item">Contact</a>
+        </div>
+      </div>
+    </Transition>
   </nav>
 </template>
 
-<script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import ThemeToggle from './ThemeToggle.vue'
-
-const menuOpen = ref(false)
-const scrolled = ref(false)
-
-const toggleMenu = () => {
-  menuOpen.value = !menuOpen.value
-}
-
-const closeMenu = () => {
-  menuOpen.value = false
-}
-
-const handleScroll = () => {
-  scrolled.value = window.scrollY > 20
-}
-
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
-</script>
-
 <style scoped>
-/* ================= NAVBAR BASE ================= */
-.navbar {
+.navbar-shield {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  padding: 18px 10%;
+  height: 80px;
+  z-index: 1000;
+  background: transparent;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar-shield.is-glassy {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border-color: rgba(125, 125, 125, 0.08);
+}
+
+.navbar-container {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  z-index: 999;
-
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(15px);
-  transition: all 0.4s ease;
 }
 
-/* Dark mode support (uses your global .dark class) */
-.dark .navbar {
-  background: rgba(15, 23, 42, 0.6);
-}
-
-/* Scroll effect */
-.navbar.scrolled {
-  padding: 12px 10%;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-}
-
-/* ================= LOGO ================= */
-.logo {
-  font-size: 1.4rem;
+.logo-link {
+  font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: transform 0.3s ease;
+  text-decoration: none;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
-.logo span {
-  color: var(--primary);
+.logo-accent {
+  color: var(--accent);
 }
 
-.logo:hover {
-  transform: scale(1.05);
-}
-
-/* ================= LINKS ================= */
-.nav-links {
+/* Aligns the desktop links and utilities container together on the right */
+.nav-right-grouping {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 3.5rem;
 }
 
-.nav-links li {
-  list-style: none;
-  position: relative;
+.nav-links-desktop {
+  display: flex;
+  gap: 2.5rem;
 }
 
-/* Link style */
-.nav-links a {
+@media (max-width: 768px) {
+  .nav-links-desktop {
+    display: none;
+  }
+  .nav-right-grouping {
+    gap: 0;
+  }
+}
+
+.nav-item {
   text-decoration: none;
+  color: var(--text-primary);
+  opacity: 0.7;
+  font-size: 0.95rem;
   font-weight: 500;
-  color: var(--text);
-  position: relative;
-  transition: 0.3s ease;
+  transition: opacity 0.3s ease, color 0.3s ease;
 }
 
-/* Hover underline animation */
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  width: 0%;
-  height: 2px;
-  background: var(--primary);
-  left: 0;
-  bottom: -5px;
-  transition: 0.3s ease;
+.nav-item:hover {
+  opacity: 1;
+  color: var(--accent);
 }
 
-.nav-links a:hover::after {
-  width: 100%;
+.nav-utilities {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-.nav-links a:hover {
-  color: var(--primary);
+.language-control-rack {
+  display: flex;
+  background: rgba(125, 125, 125, 0.05);
+  border: 1px solid rgba(125, 125, 125, 0.08);
+  padding: 2px;
+  border-radius: 100px;
 }
 
-/* Active route */
-.router-link-active {
-  color: var(--primary);
+.lang-pill {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
 }
 
-/* ================= HAMBURGER ================= */
-.hamburger {
+.lang-pill.active-mode {
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+.mobile-hamburger {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  justify-content: space-between;
+  width: 22px;
+  height: 16px;
+  background: transparent;
+  border: none;
   cursor: pointer;
+  z-index: 1010;
 }
 
-.hamburger span {
-  width: 28px;
-  height: 3px;
-  background: var(--text);
-  transition: 0.3s ease;
+@media (max-width: 768px) {
+  .mobile-hamburger {
+    display: flex;
+  }
 }
 
-/* Animate hamburger */
-.hamburger span.active:nth-child(1) {
-  transform: rotate(45deg) translateY(8px);
+.mobile-hamburger span {
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 4px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.hamburger span.active:nth-child(2) {
+.mobile-hamburger.is-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-hamburger.is-active span:nth-child(2) {
   opacity: 0;
 }
 
-.hamburger span.active:nth-child(3) {
-  transform: rotate(-45deg) translateY(-8px);
+.mobile-hamburger.is-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ================= MOBILE ================= */
-@media (max-width: 768px) {
+.mobile-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-color);
+  z-index: 1005;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-  .hamburger {
-    display: flex;
-  }
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
 
-  .nav-links {
-    position: absolute;
-    top: 70px;
-    right: 0;
-    width: 100%;
-    flex-direction: column;
-    background: var(--card);
-    backdrop-filter: blur(20px);
-    padding: 20px;
-    transform: translateY(-20px);
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.4s ease;
-  }
+.mobile-nav-item {
+  font-size: 2rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
 
-  .nav-links.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: all;
-  }
+.mobile-nav-item:hover {
+  color: var(--accent);
+}
+
+.drawer-slide-enter-active,
+.drawer-slide-leave-active {
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-slide-enter-from,
+.drawer-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
 }
 </style>
+
+```

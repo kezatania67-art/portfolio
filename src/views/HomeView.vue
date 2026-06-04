@@ -1,4 +1,3 @@
-```vue
 <template>
   <div class="home-page">
 
@@ -13,33 +12,38 @@
     <!-- Scroll Progress -->
     <div class="progress-bar" :style="{ width: scrollProgress + '%' }"></div>
 
-    <!-- Hero Section -->
+    <!-- HERO -->
     <section class="section fade-up">
       <Hero />
     </section>
 
-    <!-- About -->
+    <!-- ABOUT -->
     <section class="section fade-up delay-1">
+      <h2 class="section-title">{{ $t("home.about") }}</h2>
       <About />
     </section>
 
-    <!-- Skills -->
+    <!-- SKILLS -->
     <section class="section fade-up delay-2">
+      <h2 class="section-title">{{ $t("home.skills") }}</h2>
       <Skills />
     </section>
 
-    <!-- Projects -->
+    <!-- PROJECTS -->
     <section class="section fade-up delay-3">
+      <h2 class="section-title">{{ $t("home.projects") }}</h2>
       <Projects />
     </section>
 
-    <!-- Experience -->
+    <!-- EXPERIENCE -->
     <section class="section fade-up delay-4">
+      <h2 class="section-title">{{ $t("home.experience") }}</h2>
       <Experience />
     </section>
 
-    <!-- Contact -->
+    <!-- CONTACT -->
     <section class="section fade-up delay-5">
+      <h2 class="section-title">{{ $t("home.contact") }}</h2>
       <Contact />
     </section>
 
@@ -48,6 +52,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
+import { useI18n } from "vue-i18n";
 
 import Hero from "../components/Hero.vue";
 import About from "../components/About.vue";
@@ -55,6 +60,9 @@ import Skills from "../components/Skills.vue";
 import Projects from "../components/Projects.vue";
 import Experience from "../components/Experience.vue";
 import Contact from "../components/Contact.vue";
+
+// enable i18n reactivity
+useI18n();
 
 const scrollProgress = ref(0);
 
@@ -80,12 +88,7 @@ onUnmounted(() => {
 .home-page {
   position: relative;
   overflow-x: hidden;
-  background: linear-gradient(
-    135deg,
-    #fff,
-    #fff5fa,
-    #ffe4ef
-  );
+  background: linear-gradient(135deg, #fff, #fff5fa, #ffe4ef);
 }
 
 /* Progress Bar */
@@ -95,15 +98,11 @@ onUnmounted(() => {
   left: 0;
   height: 5px;
   z-index: 9999;
-  background: linear-gradient(
-    90deg,
-    #ff4fa3,
-    #ff79bd
-  );
+  background: linear-gradient(90deg, #ff4fa3, #ff79bd);
   transition: width 0.2s ease;
 }
 
-/* Floating Background */
+/* Background animation */
 .bg-animation {
   position: fixed;
   width: 100%;
@@ -152,47 +151,41 @@ onUnmounted(() => {
   0% {
     transform: translateY(100vh) rotate(0deg);
   }
-
   100% {
     transform: translateY(-120vh) rotate(360deg);
   }
 }
 
+/* Sections */
 .section {
   min-height: 50vh;
-  animation: fadeUp 1s ease;
+  animation: fadeUp 1.2s ease;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 30px 0 10px;
+  color: #ff4fa3;
+  letter-spacing: 1px;
 }
 
 .fade-up {
   animation: fadeUp 1.2s ease;
 }
 
-.delay-1 {
-  animation-delay: 0.2s;
-}
-
-.delay-2 {
-  animation-delay: 0.4s;
-}
-
-.delay-3 {
-  animation-delay: 0.6s;
-}
-
-.delay-4 {
-  animation-delay: 0.8s;
-}
-
-.delay-5 {
-  animation-delay: 1s;
-}
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+.delay-5 { animation-delay: 1s; }
 
 @keyframes fadeUp {
   from {
     opacity: 0;
     transform: translateY(60px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -205,4 +198,3 @@ onUnmounted(() => {
   }
 }
 </style>
-```

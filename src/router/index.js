@@ -1,19 +1,18 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-import ProjectsView from '../views/ProjectsView.vue'
-import ResumeView from '../views/ResumeView.vue'
-import ContactView from '../views/ContactView.vue'
+import { createRouter, createWebHistory } from "vue-router";
+import HomeView from "../views/HomeView.vue"
+import Home from "../views/HomeView.vue"
 
 const routes = [
-  { path: '/', name: 'Home', component: HomeView },
-  { path: '/projects', name: 'Projects', component: ProjectsView },
-  { path: '/resume', name: 'Resume', component: ResumeView },
-  { path: '/contact', name: 'Contact', component: ContactView }
-]
+  {
+    path: "/",
+    name: "home",
+    component: HomeView,
+  },
+];
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
-})
+  routes,
+});
 
-export default router
+export default router;

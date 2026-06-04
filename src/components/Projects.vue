@@ -1,213 +1,167 @@
-<template>
-  <section class="projects-section" id="projects">
-
-    <!-- HEADER -->
-    <div class="header">
-      <h2>My Projects</h2>
-      <p>
-        Some of the things I’ve built using Vue, UI design, and modern web tools.
-      </p>
-    </div>
-
-    <!-- FILTERS -->
-    <div class="filters">
-
-      <input
-        v-model="search"
-        type="text"
-        placeholder="Search projects..."
-        class="search"
-      />
-
-      <div class="buttons">
-        <button
-          v-for="cat in categories"
-          :key="cat"
-          @click="active = cat"
-          :class="{ active: active === cat }"
-        >
-          {{ cat }}
-        </button>
-      </div>
-
-    </div>
-
-    <!-- GRID -->
-    <transition-group name="fade" tag="div" class="grid">
-
-      <ProjectCard
-        v-for="(project, index) in filteredProjects"
-        :key="project.id"
-        :project="project"
-        class="card-anim"
-        :style="{ animationDelay: index * 0.1 + 's' }"
-      />
-
-    </transition-group>
-
-    <!-- EMPTY STATE -->
-    <p v-if="filteredProjects.length === 0" class="empty">
-      No projects found 😢
-    </p>
-
-  </section>
-</template>
-
 <script setup>
-import { ref, computed } from "vue";
-import ProjectCard from "./ProjectCard.vue";
+import { ref } from 'vue'
 
-/* ✅ IMAGES */
-import img1 from "../assets/images/profile2.png";
-import img2 from "../assets/images/profile.jpg";  // 👈 NEW IMAGE USED HERE
-import img3 from "../assets/images/profile.jpg";
-
-/* PROJECT DATA */
-const projects = ref([
-  {
-    id: 1,
-    title: "Portfolio Website",
-    description: "A modern Vue.js portfolio with animations and UI design.",
-    category: "Vue",
-    image: img1,
-    tags: ["Vue", "CSS", "Animation"],
-    link: "#"
+// Project array using translation keys for text items
+const dynamicProjects = ref([
+  { 
+    id: 1, 
+    titleKey: 'projects.items.p1.title', 
+    descKey: 'projects.items.p1.desc', 
+    tags: ['Vue 3', 'Vite', 'CSS Grid'] 
   },
-  {
-    id: 2,
-    title: "UI Design System",
-    description: "Reusable UI components with modern styling.",
-    category: "UI",
-    image: img2, // 👈 profile2.jpg is used here
-    tags: ["UI", "Design", "CSS"],
-    link: "#"
-  },
-  {
-    id: 3,
-    title: "Fullstack App",
-    description: "Vue frontend connected to backend APIs.",
-    category: "Fullstack",
-    image: img3,
-    tags: ["Vue", "API", "Node"],
-    link: "#"
+  { 
+    id: 2, 
+    titleKey: 'projects.items.p2.title', 
+    descKey: 'projects.items.p2.desc', 
+    tags: ['Tailwind', 'JavaScript', 'UI Architecture'] 
   }
-]);
-
-const active = ref("All");
-const search = ref("");
-
-const categories = ["All", "Vue", "UI", "Fullstack"];
-
-const filteredProjects = computed(() => {
-  return projects.value.filter((p) => {
-    const matchCategory =
-      active.value === "All" || p.category === active.value;
-
-    const matchSearch =
-      p.title.toLowerCase().includes(search.value.toLowerCase());
-
-    return matchCategory && matchSearch;
-  });
-});
+])
 </script>
 
+<template>
+  <div class="projects-wrapper">
+    <div class="section-title">
+      <span class="tagline">{{ $t('projects.tagline') }}</span>
+      <h2>{{ $t('projects.heading') }}</h2>
+    </div>
+
+    <div class="projects-grid">
+      <div 
+        v-for="project in dynamicProjects" 
+        :key="project.id" 
+        class="project-card"
+      >
+        <div class="project-info">
+          <h3>{{ $t(project.titleKey) }}</h3>
+          <p>{{ $t(project.descKey) }}</p>
+          
+          <div class="project-tags">
+            <span v-for="tag in project.tags" :key="tag" class="tag-pill">
+              {{ tag }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="project-links">
+          <a href="#" class="proj-link live">
+            {{ $t('projects.viewProject') }}
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+          <a href="#" class="proj-link repo">{{ $t('projects.sourceCode') }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
 <style scoped>
-.projects-section {
-  padding: 100px 8%;
+.projects-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: var(--text-primary);
+  transition: color 0.4s ease;
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 40px;
+.section-title {
+  margin-bottom: 4rem;
 }
 
-.header h2 {
-  font-size: 2.8rem;
-  background: linear-gradient(90deg, #ff4fa3, #7c3aed, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.tagline {
+  display: block;
+  font-family: monospace;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
 }
 
-.filters {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 30px;
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  transition: color 0.4s ease;
 }
 
-.search {
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background: transparent;
-  color: var(--text);
-  outline: none;
-  width: 250px;
-}
-
-.buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-button {
-  padding: 10px 16px;
-  border-radius: 20px;
-  border: none;
-  cursor: pointer;
-  background: rgba(255,255,255,0.06);
-  color: var(--text);
-  transition: 0.3s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-}
-
-button.active {
-  background: linear-gradient(90deg, #ff4fa3, #7c3aed);
-  color: white;
-}
-
-.grid {
+.projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2rem;
 }
 
-.card-anim {
-  animation: fadeUp 0.6s ease forwards;
-  opacity: 0;
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(125, 125, 125, 0.1);
+  border-radius: 24px;
+  padding: 2.5rem;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  transition: background 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 125, 125, 0.2);
 }
 
-.empty {
-  text-align: center;
-  margin-top: 40px;
-  opacity: 0.7;
+.project-info h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
 }
 
-.fade-enter-active,
-.fade-leave-active {
-  transition: all 0.4s ease;
+.project-info p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
 }
 
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-  transform: scale(0.9);
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(125, 125, 125, 0.05);
+  border: 1px solid rgba(125, 125, 125, 0.08);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  color: var(--text-secondary);
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.proj-link {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.proj-link.live {
+  color: var(--accent);
+}
+
+.proj-link.repo {
+  color: var(--text-primary);
+  opacity: 0.6;
+}
+
+.proj-link.repo:hover {
+  opacity: 1;
 }
 </style>
