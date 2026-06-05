@@ -1,6 +1,10 @@
-Here is your updated **`Navbar.vue`** component. The links have been moved to the right by restructuring the desktop layout, and **Skills** has been added to both the desktop menu and the mobile slide-out drawer navigation blocks with raw text strings.
+The reason your navigation links are rendering raw translation keys like `nav.home` or `nav.about` instead of actual words is a small path mismatch between the template and your updated `i18n.js` configuration file.
 
-### 📂 `src/components/Navbar.vue`
+In your global localization schema, you nested the navigation text under the key **`navigation`** (i.e., `navigation.home`), but the template code is trying to find them under **`nav`** (i.e., `$t('nav.home')`).
+
+Updating those translation keys inside the `Navbar.vue` file aligns the layout perfectly with your language configuration object, enabling instant transitions when switching between English and French.
+
+### 📁 Updated `Navbar.vue`
 
 ```vue
 <script setup>
@@ -41,11 +45,11 @@ if (typeof window !== 'undefined') {
       <div class="nav-right-grouping">
         
         <div class="nav-links-desktop">
-          <a href="#home" class="nav-item">Home</a>
-          <a href="#about" class="nav-item">About</a>
-          <a href="#skills" class="nav-item">Skills</a>
-          <a href="#projects" class="nav-item">Projects</a>
-          <a href="#contact" class="nav-item">Contact</a>
+          <a href="#home" class="nav-item">{{ $t('navigation.home') }}</a>
+          <a href="#about" class="nav-item">{{ $t('navigation.about') }}</a>
+          <a href="#skills" class="nav-item">{{ $t('navigation.skills') }}</a>
+          <a href="#projects" class="nav-item">{{ $t('navigation.projects') }}</a>
+          <a href="#contact" class="nav-item">{{ $t('navigation.contact') }}</a>
         </div>
 
         <div class="nav-utilities">
@@ -82,11 +86,11 @@ if (typeof window !== 'undefined') {
     <Transition name="drawer-slide">
       <div v-if="isMobileMenuOpen" class="mobile-drawer-overlay">
         <div class="mobile-drawer-links">
-          <a href="#home" @click="isMobileMenuOpen = false" class="mobile-nav-item">Home</a>
-          <a href="#about" @click="isMobileMenuOpen = false" class="mobile-nav-item">About</a>
-          <a href="#skills" @click="isMobileMenuOpen = false" class="mobile-nav-item">Skills</a>
-          <a href="#projects" @click="isMobileMenuOpen = false" class="mobile-nav-item">Projects</a>
-          <a href="#contact" @click="isMobileMenuOpen = false" class="mobile-nav-item">Contact</a>
+          <a href="#home" @click="isMobileMenuOpen = false" class="mobile-nav-item">{{ $t('navigation.home') }}</a>
+          <a href="#about" @click="isMobileMenuOpen = false" class="mobile-nav-item">{{ $t('navigation.about') }}</a>
+          <a href="#skills" @click="isMobileMenuOpen = false" class="mobile-nav-item">{{ $t('navigation.skills') }}</a>
+          <a href="#projects" @click="isMobileMenuOpen = false" class="mobile-nav-item">{{ $t('navigation.projects') }}</a>
+          <a href="#contact" @click="isMobileMenuOpen = false" class="mobile-nav-item">{{ $t('navigation.contact') }}</a>
         </div>
       </div>
     </Transition>
@@ -134,7 +138,6 @@ if (typeof window !== 'undefined') {
   color: var(--accent);
 }
 
-/* Aligns the desktop links and utilities container together on the right */
 .nav-right-grouping {
   display: flex;
   align-items: center;

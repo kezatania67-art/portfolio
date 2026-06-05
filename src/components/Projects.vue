@@ -1,167 +1,275 @@
-<script setup>
-import { ref } from 'vue'
+Here is the full, updated file.
 
-// Project array using translation keys for text items
-const dynamicProjects = ref([
-  { 
-    id: 1, 
-    titleKey: 'projects.items.p1.title', 
-    descKey: 'projects.items.p1.desc', 
-    tags: ['Vue 3', 'Vite', 'CSS Grid'] 
-  },
-  { 
-    id: 2, 
-    titleKey: 'projects.items.p2.title', 
-    descKey: 'projects.items.p2.desc', 
-    tags: ['Tailwind', 'JavaScript', 'UI Architecture'] 
-  }
-])
-</script>
+This version uses the `URL` API (`new URL(..., import.meta.url).href`), which is Vite's native way to dynamically or statically resolve asset paths without breaking the build if there is a temporary compilation sync issue.
 
+Make sure the files `profile.jpg` and `profile3.jpg` are placed inside your `src/assets/images/` folder and that their filenames match exactly (case-sensitive).
+
+```vue
 <template>
-  <div class="projects-wrapper">
-    <div class="section-title">
+  <section class="projects-section" id="projects">
+    
+    <div class="container-header">
       <span class="tagline">{{ $t('projects.tagline') }}</span>
       <h2>{{ $t('projects.heading') }}</h2>
     </div>
 
     <div class="projects-grid">
-      <div 
-        v-for="project in dynamicProjects" 
-        :key="project.id" 
-        class="project-card"
-      >
-        <div class="project-info">
-          <h3>{{ $t(project.titleKey) }}</h3>
-          <p>{{ $t(project.descKey) }}</p>
+      
+      <div class="project-card">
+        <div class="image-wrapper">
+          <img 
+            :src="profileImg1" 
+            alt="Tembera u Rwanda Showcase" 
+            class="project-image"
+            @error="handleImgError"
+          />
+          <div class="card-overlay"></div>
+        </div>
+
+        <div class="project-content">
+          <h3 class="project-title">{{ $t('projects.items.p1.title') }}</h3>
+          <p class="project-description">{{ $t('projects.items.p1.desc') }}</p>
           
-          <div class="project-tags">
-            <span v-for="tag in project.tags" :key="tag" class="tag-pill">
-              {{ tag }}
-            </span>
+          <div class="project-actions">
+            <a 
+              :href="$t('projects.items.p1.liveLink')" 
+              target="_blank" 
+              class="action-btn live-preview"
+            >
+              🌐 {{ $t('projects.viewProject') }}
+            </a>
+            <a 
+              :href="$t('projects.items.p1.githubLink')" 
+              target="_blank" 
+              class="action-btn github-link"
+            >
+              💻 {{ $t('projects.sourceCode') }}
+            </a>
           </div>
         </div>
-        
-        <div class="project-links">
-          <a href="#" class="proj-link live">
-            {{ $t('projects.viewProject') }}
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </a>
-          <a href="#" class="proj-link repo">{{ $t('projects.sourceCode') }}</a>
+      </div>
+
+      <div class="project-card">
+        <div class="image-wrapper">
+          <img 
+            :src="profileImg3" 
+            alt="E-Estate Platform Showcase" 
+            class="project-image"
+            @error="handleImgError"
+          />
+          <div class="card-overlay"></div>
+        </div>
+
+        <div class="project-content">
+          <h3 class="project-title">{{ $t('projects.items.p2.title') }}</h3>
+          <p class="project-description">{{ $t('projects.items.p2.desc') }}</p>
+          
+          <div class="project-actions">
+            <a 
+              :href="$t('projects.items.p2.liveLink')" 
+              target="_blank" 
+              class="action-btn live-preview"
+            >
+              🌐 {{ $t('projects.viewProject') }}
+            </a>
+            <a 
+              :href="$t('projects.items.p2.githubLink')" 
+              target="_blank" 
+              class="action-btn github-link"
+            >
+              💻 {{ $t('projects.sourceCode') }}
+            </a>
+          </div>
         </div>
       </div>
+
     </div>
-  </div>
+  </section>
 </template>
 
+<script setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
+// Vite-compatible asset resolution
+const profileImg1 = new URL('../assets/images/profile.jpg', import.meta.url).href
+const profileImg3 = new URL('../assets/images/profile3.jpg', import.meta.url).href
+
+// Safe fallbacks handler to keep things stylish if images are missing locally
+const handleImgError = (e) => {
+  e.target.style.display = 'none'
+}
+</script>
+
 <style scoped>
-.projects-wrapper {
-  width: 100%;
+/* ================= SECTION LAYOUT ================= */
+.projects-section {
+  padding: 120px 8%;
   max-width: 1400px;
   margin: 0 auto;
-  color: var(--text-primary);
-  transition: color 0.4s ease;
 }
 
-.section-title {
-  margin-bottom: 4rem;
+/* SECTION HEADER */
+.container-header {
+  text-align: left;
+  margin-bottom: 60px;
 }
 
 .tagline {
-  display: block;
   font-family: monospace;
-  color: var(--accent);
-  letter-spacing: 0.15em;
-  margin-bottom: 1rem;
+  color: #ff4fa3;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
 }
 
-h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+.container-header h2 {
+  font-size: 2.8rem;
+  background: linear-gradient(90deg, #ffffff, #a3a3a3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-weight: 800;
-  color: var(--text-primary);
-  transition: color 0.4s ease;
 }
 
+/* GRID SETUP */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
 }
 
+/* PREMIUM GLASS CARD DESIGN */
 .project-card {
-  background: var(--card-bg);
-  border: 1px solid rgba(125, 125, 125, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
-  padding: 2.5rem;
-  backdrop-filter: blur(10px);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2.5rem;
-  transition: background 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(125, 125, 125, 0.2);
+  transform: translateY(-8px);
+  border-color: rgba(255, 79, 163, 0.3);
+  box-shadow: 0 40px 80px rgba(255, 79, 163, 0.08);
 }
 
-.project-info h3 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
+/* PHOTO CONTAINMENT AREA */
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(255, 79, 163, 0.1));
+  overflow: hidden;
 }
 
-.project-info p {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-tags {
+.project-card:hover .project-image {
+  transform: scale(1.05);
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 40%, rgba(10, 10, 10, 0.8));
+  pointer-events: none;
+}
+
+/* CONTENT BLOCKS */
+.project-content {
+  padding: 35px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
-.tag-pill {
-  font-size: 0.75rem;
+.project-title {
+  font-size: 1.6rem;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.project-description {
+  color: #a3a3a3;
+  line-height: 1.7;
+  font-size: 0.98rem;
+  margin-bottom: 30px;
+  flex-grow: 1;
+}
+
+/* FLEXIBLE NAVIGATION LINKS */
+.project-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  padding: 12px 20px;
+  border-radius: 12px;
   font-weight: 600;
-  background: rgba(125, 125, 125, 0.05);
-  border: 1px solid rgba(125, 125, 125, 0.08);
-  padding: 0.3rem 0.8rem;
-  border-radius: 100px;
-  color: var(--text-secondary);
-}
-
-.project-links {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-
-.proj-link {
+  font-size: 0.9rem;
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: color 0.3s ease, opacity 0.3s ease;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
-.proj-link.live {
-  color: var(--accent);
+.action-btn.live-preview {
+  background: linear-gradient(90deg, #ff4fa3, #7c3aed);
+  color: #ffffff;
 }
 
-.proj-link.repo {
-  color: var(--text-primary);
-  opacity: 0.6;
+.action-btn.live-preview:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 79, 163, 0.3);
 }
 
-.proj-link.repo:hover {
-  opacity: 1;
+.action-btn.github-link {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.action-btn.github-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE DESIGN FOR SMALLER DISPLAYS */
+@media (max-width: 950px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .project-content {
+    padding: 25px;
+  }
+
+  .image-wrapper {
+    height: 220px;
+  }
 }
 </style>
+
+```

@@ -32,16 +32,22 @@ const messages = {
     projects: {
       tagline: '03. PORTFOLIO',
       heading: 'Featured Works',
-      viewProject: 'View Live Site',
-      sourceCode: 'Source Code',
+      viewProject: 'Live Preview',
+      sourceCode: 'View GitHub',
       items: {
         p1: {
-          title: 'Project Alpha Dashboard',
-          desc: 'A responsive application tracking modern web performance monitoring systems using reactive graph layers and lightweight client execution routines.'
+          title: 'Tembera u Rwanda',
+          desc: 'A premium, immersive tourism discovery platform designed to promote Rwandan travel, culture, and destinations. Features sleek filtering systems, dynamic destination cards, and responsive imagery showcasing the Land of a Thousand Hills.',
+          githubLink: 'https://github.com/kezatania67-art/tembera-u-rwanda',
+          liveLink: 'https://tembera-u-rwanda.example.com',
+          image: '/images/tembera-rwanda.jpg'
         },
         p2: {
-          title: 'Creative UI Matrix',
-          desc: 'A component design token collection structured around accessible modular micro-interactions built entirely from customizable styling variables.'
+          title: 'E-Estate Platform',
+          desc: 'A modern real estate solution providing high-fidelity property matching matrices. Built with clean state management to track property details, architectural blueprints, filter configurations, and premium interactive modern layouts.',
+          githubLink: 'https://github.com/kezatania67-art/e-estate',
+          liveLink: 'https://e-estate.example.com',
+          image: '/images/e-estate.jpg'
         }
       }
     },
@@ -90,16 +96,22 @@ const messages = {
     projects: {
       tagline: '03. PORTFOLIO',
       heading: 'Projets Récents',
-      viewProject: 'Voir le Site',
-      sourceCode: 'Code Source',
+      viewProject: 'Aperçu en Direct',
+      sourceCode: 'Voir GitHub',
       items: {
         p1: {
-          title: 'Tableau de Bord Projet Alpha',
-          desc: 'Une application réactive qui suit les systèmes modernes de surveillance des performances web à l\'aide de graphiques réactifs et de routines d\'exécution légères.'
+          title: 'Tembera u Rwanda',
+          desc: 'Une plateforme de découverte touristique immersive haut de gamme conçue pour promouvoir les voyages, la culture et les destinations du Rwanda. Propose des systèmes de filtrage élégants, des fiches de destination dynamiques et une imagerie réactive mettant en valeur le Pays des Mille Collines.',
+          githubLink: 'https://github.com/kezatania67-art/tembera-u-rwanda',
+          liveLink: 'https://tembera-u-rwanda.example.com',
+          image: '/images/tembera-rwanda.jpg'
         },
         p2: {
-          title: 'Matrice UI Créative',
-          desc: 'Une collection de jetons de conception de composants articulée autour de micro-interactions modulaires accessibles et construite de variables personnalisables.'
+          title: 'Plateforme E-Estate',
+          desc: 'Une solution moderne d\'immobilier offrant des matrices de correspondance de propriétés haute fidélité. Conçue avec une gestion d\'état propre pour suivre les détails des biens, les plans architecturaux, les configurations de filtres et des mises en page modernes interactives.',
+          githubLink: 'https://github.com/kezatania67-art/e-estate',
+          liveLink: 'https://e-estate.example.com',
+          image: '/images/e-estate.jpg'
         }
       }
     },
@@ -120,8 +132,8 @@ const messages = {
 }
 
 const i18n = createI18n({
-  legacy: false,
-  locale: 'en',
+  legacy: false, 
+  locale: 'en',  
   fallbackLocale: 'en',
   messages
 })

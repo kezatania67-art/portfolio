@@ -1,3 +1,4 @@
+
 <template>
   <section class="contact-section" id="contact">
 
@@ -27,7 +28,7 @@
 
           <textarea
             v-model="form.message"
-            rows="5"
+            rows="6"
             :placeholder="$t('contact.placeholders.message')"
             required
           ></textarea>
@@ -89,7 +90,6 @@ const form = reactive({
 });
 
 const sendMessage = () => {
-  // Uses local hook context mapping to pass translated text to functional alerts
   alert(t('contact.successAlert'));
 
   form.name = "";
@@ -116,11 +116,11 @@ const copyEmail = () => {
 /* HEADER */
 .header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 50px;
 }
 
 .header h2 {
-  font-size: 2.8rem;
+  font-size: 3rem;
   background: linear-gradient(90deg, #ff4fa3, #7c3aed, #38bdf8);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -128,14 +128,17 @@ const copyEmail = () => {
 
 .header p {
   opacity: 0.7;
-  margin-top: 10px;
+  margin-top: 12px;
+  font-size: 1.1rem;
 }
 
-/* WRAPPER */
+/* WRAPPER (Expanded size for a bolder layout) */
 .contact-wrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: 1.3fr 1fr; /* Refined proportion for the wider box */
+  gap: 40px;
+  max-width: 1200px; /* Increased from 1000px to expand the layout */
+  margin: 0 auto;
 }
 
 /* GLASS CARD */
@@ -143,79 +146,96 @@ const copyEmail = () => {
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  border-radius: 24px;
+  padding: 45px; /* Extra internal spacing matches the larger scale */
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* FORM */
 form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
 }
 
 input, textarea {
-  padding: 14px;
-  border-radius: 12px;
+  padding: 16px;
+  border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: transparent;
   color: var(--text-primary, inherit);
   outline: none;
+  font-size: 1rem;
   transition: 0.3s;
 }
 
 input:focus,
 textarea:focus {
   border-color: #ff4fa3;
-  box-shadow: 0 0 10px rgba(255, 79, 163, 0.3);
+  box-shadow: 0 0 12px rgba(255, 79, 163, 0.35);
 }
 
 /* BUTTON */
 button {
-  padding: 14px;
+  padding: 16px;
   border: none;
-  border-radius: 30px;
+  border-radius: 35px;
   background: linear-gradient(90deg, #ff4fa3, #7c3aed);
   color: white;
   font-weight: bold;
+  font-size: 1rem;
   cursor: pointer;
   transition: 0.3s;
 }
 
 button:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(255, 79, 163, 0.25);
 }
 
 /* SOCIAL LINKS */
+.social-card h3 {
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+}
+
 .social {
   display: block;
-  padding: 14px;
-  margin-bottom: 12px;
-  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 14px;
   text-decoration: none;
   color: var(--text-primary, inherit);
   background: rgba(255, 255, 255, 0.04);
+  font-size: 1rem;
   transition: 0.3s;
   cursor: pointer;
 }
 
 .social:hover {
-  transform: translateX(6px);
+  transform: translateX(8px);
   background: rgba(255, 79, 163, 0.15);
 }
 
 /* COPIED TEXT */
 .copied {
-  margin-top: 10px;
+  margin-top: 12px;
   color: #38bdf8;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 /* RESPONSIVE */
-@media (max-width: 900px) {
+@media (max-width: 950px) {
   .contact-wrapper {
     grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+  
+  .card {
+    padding: 35px;
   }
 }
 </style>
